@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DINOv3 + Quantum — Live Inference</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧬 DINOv3 + Quantum Classifier</h1>
+      <p class="subtitle">
+        Select a sample and watch the full pipeline execute:
+        <strong>DINOv3 embedding → Quantum VQC → Classification</strong>
+      </p>
+    </header>
+
+    <section class="sample-selector">
+      <h2>Select a sample</h2>
+      <div class="card-grid" id="sampleGrid">
+        <div class="sample-card" data-sample="lung" data-img="lung_sample_1.png">
+          <img src="lung_sample_1.png" alt="Lung X-Ray" />
+          <div class="card-label">Lung X-Ray</div>
+          <div class="card-check">✓</div>
+        </div>
+        <div class="sample-card" data-sample="covid" data-img="covid_sample_1.png">
+          <img src="covid_sample_1.png" alt="COVID Scan" />
+          <div class="card-label">COVID Scan</div>
+          <div class="card-check">✓</div>
+        </div>
+        <div class="sample-card" data-sample="skin" data-img="skin_sample_0.png">
+          <img src="skin_sample_0.png" alt="Skin Lesion" />
+          <div class="card-label">Skin Lesion</div>
+          <div class="card-check">✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="action-row">
+      <button id="runBtn" class="btn-primary">🚀 Run Inference</button>
+      <button id="clearBtn" class="btn-secondary">🗑 Clear</button>
+    </section>
+
+    <section class="pipeline" id="pipelineSection" style="display:none;">
+      <h2>Pipeline Progress</h2>
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="step-list" id="stepList">
+        <div class="step" data-step="0"><span class="step-icon">🖼</span> Load image</div>
+        <div class="step" data-step="1"><span class="step-icon">🧠</span> Load DINOv3 backbone</div>
+        <div class="step" data-step="2"><span class="step-icon">📐</span> Extract embeddings</div>
+        <div class="step" data-step="3"><span class="step-icon">⚙</span> Preprocess features</div>
+        <div class="step" data-step="4"><span class="step-icon">⚛</span> Run quantum circuit</div>
+        <div class="step" data-step="5"><span class="step-icon">📊</span> Classify</div>
+      </div>
+    </section>
+
+    <div class="results-row" id="resultsRow" style="display:none;">
+      <section class="panel log-panel">
+        <h2>📋 Pipeline Log</h2>
+        <div class="log-box" id="logBox"></div>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>📊 Classification Result</h2>
+        <div id="resultContent">
+          <div id="predictionBadge"></div>
+          <div id="probBars"></div>
+          <div id="chartContainer">
+            <canvas id="probChart" width="300" height="200"></canvas>
+          </div>
+          <div id="infoTable"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="pipeline-flow">
+        <div class="flow-step"><span>🖼</span> Input<br /><small>224×224 RGB</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>🧠</span> DINOv3<br /><small>384–1536 dim</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>⚛</span> Quantum VQC<br /><small>8 qubits × 2 layers</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>📊</span> Output<br /><small>Class probabilities</small></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
